@@ -3321,13 +3321,18 @@
     "ServerEndpointRateLimit": {
       "properties": {
         "enable": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Enable",
+          "description": "Enables the rate limiter for this endpoint.",
+          "default": true
         },
         "buckets": {
           "items": {
             "$ref": "#/$defs/ServerEndpointRateLimitBucket"
           },
-          "type": "array"
+          "type": "array",
+          "title": "Buckets",
+          "description": "The list of rate limit buckets."
         }
       },
       "additionalProperties": false,
@@ -3346,10 +3351,12 @@
               "description": "The duration in seconds"
             }
           ],
+          "title": "Period",
           "description": "The period of time this rate limit bucket applies to."
         },
         "requests": {
           "type": "integer",
+          "title": "Requests",
           "description": "The number of requests allowed in this rate limit bucket for the configured period before the rate limit kicks in."
         }
       },
@@ -3359,22 +3366,44 @@
     "ServerEndpointRateLimits": {
       "properties": {
         "reset_password_start": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Reset Password Start",
+          "description": "Configures the rate limiter which applies to the endpoint that initializes the reset password flow."
         },
         "reset_password_finish": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Reset Password Finish",
+          "description": "Configures the rate limiter which applies to endpoints which consume tokens for the reset password flow."
         },
         "second_factor_totp": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Second Factor TOTP",
+          "description": "Configures the rate limiter which applies to the TOTP endpoint code submissions for the second factor flow."
         },
         "second_factor_duo": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Second Factor Duo",
+          "description": "Configures the rate limiter which applies to the Duo endpoint which initializes the application authorization flow for the second factor flow."
         },
         "session_elevation_start": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Session Elevation Start",
+          "description": "Configures the rate limiter which applies to the Elevated Session endpoint which initializes the code generation and notification for the elevated session flow."
         },
         "session_elevation_finish": {
-          "$ref": "#/$defs/ServerEndpointRateLimit"
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "Session Elevation Finish",
+          "description": "Configures the rate limiter which applies to the Elevated Session endpoint which consumes the code for the elevated session flow."
+        },
+        "openid_connect_token": {
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "OpenID Connect Token",
+          "description": "Configures the rate limiter which applies to the OpenID Connect 1.0 Token Endpoint."
+        },
+        "openid_connect_pushed_authorization_request": {
+          "$ref": "#/$defs/ServerEndpointRateLimit",
+          "title": "OpenID Connect Pushed Authorization Request",
+          "description": "Configures the rate limiter which applies to the OpenID Connect 1.0 Pushed Authorization Request Endpoint."
         }
       },
       "additionalProperties": false,
